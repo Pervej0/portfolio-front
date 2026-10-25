@@ -149,10 +149,10 @@ export default function UniverseHUD() {
       {/* 2. FULL-SCREEN DEDICATED CONTENT VIEW PAGE (Zoomed state) */}
       {/* ========================================================= */}
       {isZoomed && (
-        <div className="fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-2xl flex flex-col pointer-events-auto text-slate-100 overflow-hidden animate-in fade-in duration-300">
+        <div className="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-3xl flex flex-col pointer-events-auto text-slate-100 overflow-hidden animate-in fade-in duration-300">
           
           {/* Top Sticky Bar */}
-          <nav className="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-xl border-b border-slate-800/80 px-6 py-4 flex items-center justify-between">
+          <nav className="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-xl border-b border-slate-800/80 px-6 py-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
               <div className="text-xs font-mono">

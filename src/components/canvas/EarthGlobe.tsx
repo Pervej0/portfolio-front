@@ -63,6 +63,8 @@ export default function EarthGlobe() {
     if (e && typeof e.stopPropagation === 'function') {
       e.stopPropagation();
     }
+    document.body.style.cursor = 'auto';
+
     // Calculate live world position accounting for current globe rotation
     let liveWorldPos: [number, number, number] = marker.position;
     if (globeGroupRef.current) {
@@ -145,21 +147,23 @@ export default function EarthGlobe() {
             />
           </mesh>
 
-          {/* Interactive In-Scene Label Badge */}
-          <Html distanceFactor={10} position={[0, 0.18, 0]} center>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                e.preventDefault();
-                handleMarkerClick(marker, e);
-              }}
-              onPointerDown={(e) => e.stopPropagation()}
-              className="group flex items-center gap-1.5 px-3 py-1 text-xs font-mono font-bold tracking-wider text-cyan-300 bg-slate-950/90 backdrop-blur-md border border-cyan-500/40 rounded-full whitespace-nowrap hover:bg-cyan-500 hover:text-slate-950 hover:border-cyan-400 hover:scale-105 transition-all shadow-lg shadow-cyan-500/25 cursor-pointer pointer-events-auto"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 group-hover:bg-slate-950 animate-ping" />
-              <span>{marker.title}</span>
-            </button>
-          </Html>
+          {/* Interactive In-Scene Label Badge (Hidden when zoomed to prevent magnification blocking) */}
+          {!isZoomed && (
+            <Html distanceFactor={10} zIndexRange={[10, 0]} position={[0, 0.18, 0]} center>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  e.preventDefault();
+                  handleMarkerClick(marker, e);
+                }}
+                onPointerDown={(e) => e.stopPropagation()}
+                className="group flex items-center gap-1.5 px-3 py-1 text-xs font-mono font-bold tracking-wider text-cyan-300 bg-slate-950/90 backdrop-blur-md border border-cyan-500/40 rounded-full whitespace-nowrap hover:bg-cyan-500 hover:text-slate-950 hover:border-cyan-400 hover:scale-105 transition-all shadow-lg shadow-cyan-500/25 cursor-pointer pointer-events-auto"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 group-hover:bg-slate-950 animate-ping" />
+                <span>{marker.title}</span>
+              </button>
+            </Html>
+          )}
         </group>
       ))}
     </group>
