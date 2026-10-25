@@ -59,6 +59,23 @@ export default function EarthGlobe() {
     }
   });
 
+  const handleMarkerClick = (marker: MarkerData, e?: any) => {
+    if (e && typeof e.stopPropagation === 'function') {
+      e.stopPropagation();
+    }
+    // Calculate live world position accounting for current globe rotation
+    let liveWorldPos: [number, number, number] = marker.position;
+    if (globeGroupRef.current) {
+      const rotY = globeGroupRef.current.rotation.y;
+      const v = new THREE.Vector3(...marker.position).applyAxisAngle(
+        new THREE.Vector3(0, 1, 0),
+        rotY
+      );
+      liveWorldPos = [v.x, v.y, v.z];
+    }
+    selectSection(marker, liveWorldPos);
+  };
+
   return (
     <group ref={globeGroupRef}>
       {/* Central Globe Core */}
@@ -99,10 +116,7 @@ export default function EarthGlobe() {
         <group key={marker.id} position={marker.position}>
           {/* Pulsing Pin Sphere */}
           <mesh
-            onClick={(e) => {
-              e.stopPropagation();
-              selectSection(marker);
-            }}
+            onClick={(e) => handleMarkerClick(marker, e)}
             onPointerOver={(e) => {
               e.stopPropagation();
               document.body.style.cursor = 'pointer';
@@ -111,18 +125,18 @@ export default function EarthGlobe() {
               document.body.style.cursor = 'auto';
             }}
           >
-            <sphereGeometry args={[0.075, 16, 16]} />
+            <sphereGeometry args={[0.08, 16, 16]} />
             <meshStandardMaterial
               color="#38bdf8"
               emissive="#38bdf8"
-              emissiveIntensity={2}
+              emissiveIntensity={2.5}
               toneMapped={false}
             />
           </mesh>
 
           {/* Beacon Base Ring */}
           <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <ringGeometry args={[0.09, 0.12, 16]} />
+            <ringGeometry args={[0.09, 0.13, 16]} />
             <meshBasicMaterial
               color="#06b6d4"
               side={THREE.DoubleSide}
@@ -131,13 +145,19 @@ export default function EarthGlobe() {
             />
           </mesh>
 
-          {/* Interactive In-Scene Label */}
+          {/* Interactive In-Scene Label Badge */}
           <Html distanceFactor={10} position={[0, 0.18, 0]} center>
             <button
-              onClick={() => selectSection(marker)}
-              className="px-2.5 py-1 text-xs font-mono font-bold tracking-wider text-cyan-300 bg-slate-950/85 backdrop-blur-md border border-cyan-500/40 rounded-md whitespace-nowrap hover:bg-cyan-500 hover:text-slate-950 transition-all shadow-lg shadow-cyan-500/25 cursor-pointer"
+              onClick={(e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                handleMarkerClick(marker, e);
+              }}
+              onPointerDown={(e) => e.stopPropagation()}
+              className="group flex items-center gap-1.5 px-3 py-1 text-xs font-mono font-bold tracking-wider text-cyan-300 bg-slate-950/90 backdrop-blur-md border border-cyan-500/40 rounded-full whitespace-nowrap hover:bg-cyan-500 hover:text-slate-950 hover:border-cyan-400 hover:scale-105 transition-all shadow-lg shadow-cyan-500/25 cursor-pointer pointer-events-auto"
             >
-              {marker.title}
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 group-hover:bg-slate-950 animate-ping" />
+              <span>{marker.title}</span>
             </button>
           </Html>
         </group>
