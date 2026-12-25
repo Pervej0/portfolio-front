@@ -43,7 +43,9 @@ export default function Asteroids({ small, animate }: { small: boolean; animate:
   );
   const helper = useMemo(() => new THREE.Object3D(), []);
 
-  useFrame((_, delta) => {
+  const position = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame(({ camera }, delta) => {
     if (!mesh.current) return;
     if (animate) time.current += Math.min(delta, 0.1);
     const t = time.current;
@@ -51,7 +53,9 @@ export default function Asteroids({ small, animate }: { small: boolean; animate:
       const a = rock.angle + t * rock.speed;
       helper.position.set(Math.cos(a) * rock.distance, rock.height, Math.sin(a) * rock.distance);
       helper.quaternion.setFromAxisAngle(rock.axis, t * rock.tumble + i);
-      helper.scale.setScalar(rock.size);
+      // Rocks fade away before the camera could run into one.
+      const near = mesh.current!.localToWorld(position.copy(helper.position)).distanceTo(camera.position);
+      helper.scale.setScalar(rock.size * THREE.MathUtils.smoothstep(near, 0.5, 1.6));
       helper.updateMatrix();
       mesh.current!.setMatrixAt(i, helper.matrix);
     });

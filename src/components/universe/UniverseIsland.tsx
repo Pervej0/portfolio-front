@@ -59,7 +59,7 @@ export default function UniverseIsland() {
   const [quality, setQuality] = useState<"full" | "small" | null>(null);
   const [status, setStatus] = useState<"loading" | "live" | "static">("loading");
   const reducedMotion = useReducedMotion();
-  const { hovered, focused, selected, setHovered, setFocused, setSelected } = useGlobeStore();
+  const { hovered, focused, selected, intro, setHovered, setFocused, setSelected, setIntro } = useGlobeStore();
 
   useEffect(() => {
     // Links from before the redesign.
@@ -70,8 +70,9 @@ export default function UniverseIsland() {
       setHovered(null);
       setFocused(null);
       setSelected(null);
+      setIntro(false);
     };
-  }, [router, setFocused, setHovered, setSelected]);
+  }, [router, setFocused, setHovered, setIntro, setSelected]);
 
   useEffect(() => {
     if (!selected) return;
@@ -103,7 +104,7 @@ export default function UniverseIsland() {
   };
 
   return (
-    <div className="universe" data-status={status} data-leaving={selected ? "" : undefined}>
+    <div className="universe" data-status={status} data-leaving={selected ? "" : undefined} data-intro={intro ? "" : undefined}>
       <div ref={slotRef} className="planet-slot">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/universe/planet-poster.webp" alt="" className="planet-poster" />

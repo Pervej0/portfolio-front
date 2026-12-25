@@ -38,6 +38,14 @@
   mask-image: radial-gradient(closest-side, #000 82%, transparent);
 }
 
+/* While loading, the globe is far away. The live scene starts at the same size and flies in. */
+.universe:not([data-status="static"]) .planet-poster {
+  transform: scale(0.4);
+}
+.universe[data-status="static"] .planet-poster {
+  transition: transform 900ms ease-out;
+}
+
 .universe-canvas {
   opacity: 0;
   transition: opacity 900ms;
@@ -163,6 +171,19 @@
   text-shadow: 0 0 4px rgb(3 6 13 / 0.9), 0 1px 12px rgb(3 6 13 / 0.8);
   pointer-events: none;
 }
+/* Darkens the globe behind the text when zoomed in. Invisible against empty space. */
+.identity::before,
+.contact-hub::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4rem -7rem -4.5rem -5rem;
+  background: radial-gradient(closest-side, rgb(3 6 13 / 0.8), rgb(3 6 13 / 0.55) 55%, transparent);
+  pointer-events: none;
+}
+.contact-hub::before {
+  inset: -4rem -3rem;
+}
 .identity h1 {
   color: #fff;
   font-size: clamp(1.4rem, 2.1vw, 1.9rem);
@@ -176,10 +197,201 @@
   font-size: 1.1rem;
   font-weight: 600;
 }
-.universe[data-leaving] ~ .identity,
+.universe[data-leaving] ~ .intro-deck,
 .universe[data-leaving] ~ .contact-hub {
   opacity: 0;
   transition: opacity 260ms;
+}
+
+.identity {
+  transition: opacity 300ms 500ms;
+}
+.intro-deck[data-open] .identity {
+  opacity: 0;
+  transition-delay: 0ms;
+}
+
+/* Spaceship: opens the introduction */
+.ship-dock {
+  position: absolute;
+  z-index: 3;
+  left: max(1.5rem, env(safe-area-inset-left));
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  margin-top: -2.125rem;
+  border: 1px solid rgb(255 214 147 / 0.4);
+  border-radius: 50%;
+  background: rgb(8 16 30 / 0.72);
+  transition: border-color 160ms, background-color 160ms;
+}
+.ship-dock:hover {
+  border-color: #ffd693;
+  background: rgb(18 34 58 / 0.9);
+}
+.ship-dock:focus-visible,
+.intro-panel a:focus-visible {
+  outline: 2px solid #ffd693;
+  outline-offset: 4px;
+}
+.ship {
+  width: 2.75rem;
+  overflow: visible;
+}
+.ship-dock .ship {
+  animation: ship-hover 3.6s ease-in-out infinite;
+  transition: scale 400ms;
+}
+.intro-deck[data-open] .ship-dock .ship {
+  scale: -1 1;
+}
+.ship-flame {
+  transform-origin: 13px 20px;
+  animation: ship-flame 180ms ease-in-out infinite alternate;
+}
+.ship-dock:not(:hover) .ship-flame {
+  opacity: 0.55;
+}
+.ship-tip {
+  position: absolute;
+  left: calc(100% + 0.7rem);
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.4rem;
+  background: #ffd693;
+  color: #14100a;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms;
+}
+.ship-dock:hover .ship-tip,
+.ship-dock:focus-visible .ship-tip {
+  opacity: 1;
+}
+.intro-deck[data-open] .ship-tip {
+  left: 50%;
+  top: calc(100% + 0.5rem);
+  transform: translateX(-50%);
+}
+@keyframes ship-hover {
+  50% {
+    translate: 2px -4px;
+  }
+}
+@keyframes ship-flame {
+  from {
+    transform: scaleX(0.7);
+  }
+  to {
+    transform: scaleX(1.2);
+  }
+}
+
+/* The ship in flight, with its light trail */
+.ship-flight {
+  position: fixed;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgb(143 190 255 / 0.55));
+}
+.ship-flight::before {
+  content: "";
+  position: absolute;
+  right: 88%;
+  top: calc(50% - 1.5px);
+  width: 9rem;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to left, #ffcf87, rgb(143 190 255 / 0.5) 35%, transparent);
+}
+
+/* The introduction. The ship uncovers it from left to right. */
+.intro-panel {
+  position: absolute;
+  z-index: 2;
+  left: 7.75rem;
+  top: 50%;
+  width: min(34rem, 41vw);
+  max-height: 100%;
+  overflow-y: auto;
+  transform: translateY(-50%);
+  color: #d3deea;
+  text-shadow: 0 0 4px rgb(3 6 13 / 0.9), 0 1px 14px rgb(3 6 13 / 0.9);
+  visibility: hidden;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 380ms ease-in, visibility 0s 380ms;
+}
+.intro-deck[data-open] .intro-panel {
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 620ms 300ms ease-in-out, visibility 0s;
+}
+.intro-panel h2 {
+  color: #fff;
+  font-size: clamp(2rem, 3.9vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.intro-role {
+  margin-top: 0.9rem;
+  color: #ffd693;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+}
+.intro-place {
+  margin-top: 0.2rem;
+  color: #a9bccf;
+}
+.intro-text {
+  margin-top: 1.2rem;
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+  /* Room for focus outlines inside the scrolling box */
+  padding: 0 0 0.4rem 0.4rem;
+  margin-left: -0.4rem;
+}
+.intro-button,
+.intro-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-shadow: none;
+}
+.intro-button {
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: #ffd693;
+  color: #14100a;
+  font-weight: 600;
+  transition: background-color 160ms;
+}
+.intro-button:hover {
+  background: #fff;
+}
+.intro-link {
+  text-decoration: underline;
+  text-decoration-color: rgb(255 214 147 / 0.6);
+  text-underline-offset: 0.35em;
+}
+.intro-link:hover {
+  color: #ffd693;
+}
+.universe[data-status="static"][data-intro] nav {
+  visibility: hidden;
 }
 
 /* Personal links, kept together */
@@ -247,6 +459,44 @@
   .universe[data-status="static"] nav {
     padding-top: 9.5rem;
   }
+  .ship-dock {
+    left: 1rem;
+    top: auto;
+    bottom: 5rem;
+    margin: 0;
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+  .ship-dock .ship {
+    width: 2.4rem;
+  }
+  .intro-deck[data-open] .ship-tip {
+    left: calc(100% + 0.7rem);
+    top: auto;
+    transform: none;
+  }
+  .identity::before {
+    inset: -2rem 0 -2.5rem;
+  }
+  .contact-hub::before {
+    inset: -2.5rem -1rem;
+  }
+  .intro-panel {
+    left: 1.25rem;
+    right: 1.25rem;
+    top: 1.25rem;
+    width: auto;
+    max-width: 36rem;
+    transform: none;
+  }
+  .intro-text {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .intro-links {
+    column-gap: 1.1rem;
+    margin-top: 1rem;
+  }
   .contact-hub {
     right: 0;
     left: 0;
@@ -267,7 +517,28 @@
   }
 }
 
+@media (max-height: 480px) {
+  .intro-panel h2 {
+    font-size: 1.7rem;
+  }
+  .intro-role,
+  .intro-text,
+  .intro-links {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .universe .planet-poster {
+    transform: none !important;
+  }
+  .ship,
+  .ship-flame,
+  .intro-deck * {
+    animation: none !important;
+    transition: none !important;
+  }
   .universe *,
   .universe-fade {
     transition: none !important;

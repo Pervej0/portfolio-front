@@ -25,7 +25,7 @@ Tests so far ran in desktop Chrome with software rendering. Nothing has been mea
 Rules for the index page:
 
 1. No header, no footer and no scrolling.
-2. The top corner states name, current role, company and location, so a recruiter knows at once whose portfolio this is. Nothing more is added there.
+2. The top corner states name, current role, company and location, so a recruiter knows at once whose portfolio this is. The full introduction stays behind the spaceship icon until asked for.
 3. The module names are written on the lands. A one-line description appears while a land is pointed at.
 4. Personal links are one group of icons.
 5. The planet, stars, dust, rocks and shooting stars are always in motion.
@@ -36,9 +36,10 @@ Rules for every other page: readable first, professional, no 3D.
 
 | Step | What happens |
 |---|---|
-| Arrive | Name, current role, company and location are readable at once. The globe floats in front of the Milky Way. Experience and Projects face the visitor, with Contact Us above them |
+| Arrive | The camera flies in from far away. Name, current role, company and location are readable at once. The globe floats in front of the Milky Way. Experience and Projects face the visitor, with Contact Us above them |
 | Watch | The globe turns once in about 75 seconds. Technical Skills, About Me, then Education and Activities come into view |
-| Explore | Drag to turn the globe. Point at a land: it stops, its coast lights up and its description appears |
+| Introduce | Click the spaceship on the left: it flies across the screen and uncovers the full introduction, while the globe moves aside |
+| Explore | Scroll or pinch to zoom, move the mouse to look around, drag to turn the globe. Point at a land: it stops, its coast lights up and its description appears |
 | Choose | Click a land: the camera flies toward it and its page opens |
 | Read | The page opens under a close view of the same land. "Next" leads to the next module, and the logo leads back to the globe |
 
@@ -100,6 +101,9 @@ Screenshots of the finished scene, not made by the script: `planet-poster.webp` 
 | Click or tap on a land | Flight to the land, then its page |
 | Ctrl or Cmd + click | Page opens in a new tab |
 | Drag | Turns the globe, with a short glide on release. Movement under 6 px still counts as a click |
+| Scroll wheel, trackpad or two-finger pinch | Flies closer or further away, between 0.65 and 2.1 times the normal size. Keys `+`, `-` and `0` do the same |
+| Mouse move | Turns the view. The range is limited, so the globe never leaves the screen |
+| Spaceship | Opens and closes the introduction. Escape closes it |
 | Tab key | Globe turns to each module in order. Enter opens it |
 
 **Names** are HTML links placed over the lands. They fade out on the far side, and near the edge they slide toward the visible part of their land. The pointer passes through them to the land, so names can also be dragged.
@@ -108,8 +112,10 @@ Screenshots of the finished scene, not made by the script: `planet-poster.webp` 
 
 | State | Behavior |
 |---|---|
-| Idle | Globe turns and floats gently. The view follows the mouse by about 2 degrees |
-| Travelling | Land turns to the center, view zooms 2.3 times, screen fades. The page opens after 850 ms |
+| Idle | Globe turns and floats gently. The view follows the mouse |
+| Arriving | The globe grows from 0.4 to full size in about 2 seconds |
+| Introduction open | Globe moves beside the text, or below it on phones, and shrinks only if space is short |
+| Travelling | Land turns to the center, the camera flies in to 2.3 times the size, screen fades. The page opens after 850 ms |
 | Reduced motion | Still scene, no shooting stars, pages open immediately |
 
 Animation values live in refs inside the frame loop, never in React state. CSS decides where the planet sits (`.planet-slot`), and the camera lines up with it.
@@ -147,6 +153,7 @@ src/
       Globe.tsx            Planet, interaction, camera, name placement
       SpaceBackdrop.tsx    Milky Way, stars, dust
       Asteroids.tsx  ShootingStars.tsx
+      IntroDeck.tsx  Spaceship.tsx   Identity block, introduction, ship
       moduleMap.ts  usePlanetTextures.ts  shaders.ts
     navigation/            ContactHub, ModulePage, SiteChrome, LinkIcon
   store/useGlobeStore.ts
@@ -158,7 +165,7 @@ scripts/generate-planet.mjs
 
 ## 11. State management [Completed]
 
-Zustand holds three values shared by the scene and the names: `hovered`, `focused`, `selected`. The open page is never stored, because the URL already says it.
+Zustand holds four values shared by the scene and the HTML: `hovered`, `focused`, `selected`, `intro`. The open page is never stored, because the URL already says it.
 
 ## 12. Technology [Existing]
 
@@ -170,7 +177,7 @@ The redesign added no dependencies. Fiber 9 needs React 19, so Fiber 8 stays.
 
 | Metric | Before | Now | Target |
 |---|---|---|---|
-| Index, first-load JavaScript | 208 kB | 99.5 kB | 130 kB or less |
+| Index, first-load JavaScript | 208 kB | 101 kB | 130 kB or less |
 | Index, all JavaScript including 3D | 513 kB | 460 kB | 430 kB or less |
 | Globe images, desktop | None | 305 kB | 700 kB or less |
 | Frame rate | Not measured | Not measured | 60 fps on a laptop, 30 fps on a mid-range phone |
@@ -255,6 +262,8 @@ An earlier version of Phase 2 placed an introduction beside the globe and the ol
 | Seven named lands, sized by importance | Met |
 | Hover identifies a land, click opens its page | Met |
 | Personal links in one place | Met |
+| Zoom, free mouse view with the globe always visible | Met |
+| Introduction opens from the spaceship icon | Met |
 | Whole portfolio reachable without the globe | Met |
 | Works on desktop and mobile | Met in emulation. Real devices open |
 | Smooth on real hardware | Open |
