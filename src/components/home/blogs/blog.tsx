@@ -7,7 +7,7 @@ import React from "react";
 
 const SingleBlog = ({ blog }: any) => {
   return (
-    <div className="bg-[#303030] rounded-xl mb-5">
+    <div className="bg-[#101a2a] rounded-xl mb-5">
       <div className="flex md:flex-row flex-col md:justify-between justify-center items-center gap-5 md:gap-y-10 gap-y-5">
         <div className="md:h-full md:w-full sm:h-3/5 sm:w-3/5 h-full w-full">
           <Image

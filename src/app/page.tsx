@@ -1,26 +1,20 @@
-import { Suspense } from "react";
-import AboutSection from "@/components/home/AboutSection";
-import Blogs from "@/components/home/blogs/blogs";
-import Contact from "@/components/home/Contact";
-import ProfessionalExperiences from "@/components/home/professionalExperiences/ProfessionalExperiences";
-import ProjectShowcase from "@/components/home/projects/ProjectShowcase";
-import SkillSet from "@/components/home/skills/SkillSet";
-import Banner from "@/shared/ui/Banner";
+import ContactHub from "@/components/navigation/ContactHub";
+import UniverseIsland from "@/components/universe/UniverseIsland";
+import { profile } from "@/content/profile";
+import "@/styles/universe.css";
 
 export default function Home() {
   return (
-    <main>
-      <Banner />
-      <ProfessionalExperiences />
-      <AboutSection />
-      <div id="skills_section">
-        <SkillSet />
-      </div>
-      <ProjectShowcase />
-      <Suspense fallback={null}>
-        <Blogs />
-      </Suspense>
-      <Contact />
+    <main className="universe-page">
+      {/* For search engines and screen readers. The visible page is only the globe. */}
+      <h1 className="sr-only">
+        {profile.name}, {profile.role}
+      </h1>
+      <UniverseIsland />
+      <ContactHub />
+      <noscript>
+        <style>{`.universe[data-status="loading"] .land-labels { opacity: 1 !important; position: relative; }`}</style>
+      </noscript>
     </main>
   );
 }

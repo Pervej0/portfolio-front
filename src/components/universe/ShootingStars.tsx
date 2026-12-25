@@ -5,17 +5,17 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { streakFragment, streakVertex } from "./shaders";
 
-const POOL = 2;
+const POOL = 3;
 const DURATION = 1.1;
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 
-/** Two reused streaks far behind the planet, each crossing every 8 to 20 seconds. */
+/** Three reused streaks far behind the planet. One crosses the view every few seconds. */
 export default function ShootingStars() {
   const meshes = useRef<(THREE.Mesh | null)[]>([]);
   const streaks = useMemo(
     () =>
       Array.from({ length: POOL }, (_, i) => ({
-        wait: 3 + i * 7,
+        wait: 1.5 + i * 4,
         age: -1,
         from: new THREE.Vector3(),
         heading: new THREE.Vector3(),
@@ -43,7 +43,7 @@ export default function ShootingStars() {
         if (s.wait > 0) return;
         const side = Math.random() < 0.5 ? -1 : 1;
         const angle = side < 0 ? between(-0.6, -0.25) : Math.PI + between(0.25, 0.6);
-        s.from.set(side * between(2, 9), between(4, 8), -14);
+        s.from.set(side * between(1, 9), between(2.5, 6.5), -13);
         s.heading.set(Math.cos(angle), Math.sin(angle), 0);
         mesh.rotation.z = angle;
         mesh.visible = true;
@@ -53,7 +53,7 @@ export default function ShootingStars() {
       const t = s.age / DURATION;
       if (t >= 1) {
         s.age = -1;
-        s.wait = between(8, 20);
+        s.wait = between(7, 15);
         mesh.visible = false;
         return;
       }

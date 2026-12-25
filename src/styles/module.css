@@ -1,0 +1,132 @@
+/* Module pages: calm and readable, in the colours of the globe. No 3D here. */
+.module-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(17rem, 46vh, 26rem);
+  overflow: hidden;
+  background: #03060d;
+}
+.module-land {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+.module-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(3 6 13 / 0.88) 0, rgb(3 6 13 / 0.5) 5.5rem, transparent 9rem),
+    linear-gradient(to top, hsl(var(--background)) 0%, transparent 45%),
+    linear-gradient(to right, rgb(3 6 13 / 0.82) 0%, rgb(3 6 13 / 0.45) 45%, transparent 75%);
+}
+.module-heading {
+  position: relative;
+  z-index: 1;
+  padding-top: 7rem;
+  padding-bottom: 2.25rem;
+}
+.module-heading h1 {
+  color: #fff;
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.module-heading p {
+  margin-top: 0.6rem;
+  font-size: 1.15rem;
+}
+
+.module-body {
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+  line-height: 1.7;
+}
+.module-body h2 {
+  margin-bottom: 1.25rem;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.module-body section + section {
+  margin-top: 4rem;
+}
+.module-body h3 {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.module-body p,
+.module-body li {
+  max-width: 68ch;
+}
+
+/* One entry of a list of facts: what and where on the left, details on the right. */
+.entry {
+  display: grid;
+  gap: 0.75rem 3rem;
+  padding: 2rem 0;
+  border-top: 1px solid rgb(169 188 207 / 0.2);
+}
+.entry-meta {
+  color: #a9bccf;
+}
+.entry-list {
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+.entry-list li + li {
+  margin-top: 0.35rem;
+}
+.tags {
+  color: #ffd693;
+}
+.gold-link {
+  color: #ffd693;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 214 147 / 0.45);
+  text-underline-offset: 0.3em;
+}
+.gold-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.module-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.75rem;
+  padding-bottom: 3.5rem;
+}
+.module-next a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+}
+.module-next a:hover {
+  color: #ffd693;
+}
+
+.module-page a:focus-visible,
+.module-page button:focus-visible,
+.site-nav a:focus-visible,
+.site-nav button:focus-visible,
+.site-footer a:focus-visible {
+  outline: 2px solid #ffd693;
+  outline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .entry {
+    grid-template-columns: 17rem 1fr;
+  }
+}

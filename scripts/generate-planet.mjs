@@ -7,7 +7,9 @@
  *   planet-height[-sm].webp  relief, greyscale (ocean = 0)
  *   planet-clouds.webp       cloud density, greyscale
  *   planet-lights.webp       night-side settlements, greyscale
- *   planet-modules.png       module id per pixel: value = mapIndex * 32, 0 = no module (lossless)
+ *   sky.webp                 Milky Way background, sRGB
+ *   planet-coast.webp        distance to the coast, greyscale: 0.5 is the shoreline, brighter is inland
+ *   planet-modules.png       nearest module per pixel (lossless): mapIndex * 32 on land, + 16 on water
  */
 import { mkdirSync, readFileSync } from "node:fs";
 import sharp from "sharp";
@@ -16,8 +18,9 @@ const OUT = new URL("../public/universe/", import.meta.url);
 const file = (name) => new URL(name, OUT).pathname.replace(/^\/([A-Za-z]:)/, "$1").replaceAll("%20", " ");
 const modules = JSON.parse(readFileSync(new URL("../src/content/modules.json", import.meta.url), "utf8"));
 
-const WIDTH = 2048;
-const HEIGHT = 1024;
+// PLANET_WIDTH=4096 gives sharper files for rendering stills. The site uses 2048.
+const WIDTH = Number(process.env.PLANET_WIDTH) || 2048;
+const HEIGHT = WIDTH / 2;
 const LAND_COVERAGE = 0.38;
 const STRAIT = 0.1; // radians of open water kept between two landmasses
 const RAD = Math.PI / 180;
@@ -154,7 +157,7 @@ const C = {
   dry: [142, 130, 90], desert: [176, 150, 112], tundra: [118, 112, 92], rock: [106, 92, 78], snow: [232, 238, 243],
 };
 const n = WIDTH * HEIGHT;
-const color = Buffer.alloc(n * 3), height = Buffer.alloc(n), clouds = Buffer.alloc(n), lights = Buffer.alloc(n), ids = Buffer.alloc(n);
+const color = Buffer.alloc(n * 3), height = Buffer.alloc(n), clouds = Buffer.alloc(n), lights = Buffer.alloc(n), ids = Buffer.alloc(n), coast = Buffer.alloc(n);
 const lightRand = randomFrom(99);
 
 for (let j = 0; j < HEIGHT; j++) {
@@ -163,6 +166,8 @@ for (let j = 0; j < HEIGHT; j++) {
     const k = j * WIDTH + i;
     const [x, y, z] = direction(lat, ((i + 0.5) * 360) / WIDTH - 180);
     const [h, owner] = landField(x, y, z);
+    ids[k] = lands[owner].mapIndex * 32 + (h > 0 ? 0 : 16);
+    coast[k] = clamp(0.5 + h * 6) * 255;
     const detail = fbm(x * 9, y * 9, z * 9, 6);
     const fine = fbm(x * 34, y * 34, z * 34, 4);
     const ice = smooth(75, 81, Math.abs(lat) + detail * 16);
@@ -188,7 +193,6 @@ for (let j = 0; j < HEIGHT; j++) {
       rgb = mix(C.beach, rgb, smooth(0, 0.012, h));
       const shade = 0.9 + fine * 0.34 + detail * 0.24 + (hills - 0.3) * 0.16;
       rgb = rgb.map((c) => c * shade);
-      ids[k] = lands[owner].mapIndex * 32;
 
       // Settlements: clustered, denser near coasts, none in snow or deep desert.
       const cluster = smooth(0.08, 0.34, fbm(x * 7 + 200, y * 7, z * 7, 4)) * smooth(0.3, 0.02, h) * (1 - ice);
@@ -216,6 +220,26 @@ for (let j = 0; j < HEIGHT; j++) {
   }
 }
 
+/* ---------- night sky: the Milky Way with dust lanes, latitudes -SKY_LAT to SKY_LAT only ---------- */
+const SKY_W = 3072, SKY_LAT = 33.75, SKY_H = 576;
+const sky = Buffer.alloc(SKY_W * SKY_H * 3);
+for (let j = 0; j < SKY_H; j++) {
+  const lat = SKY_LAT - ((j + 0.5) * 2 * SKY_LAT) / SKY_H;
+  const edge = smooth(SKY_LAT, SKY_LAT * 0.6, Math.abs(lat));
+  for (let i = 0; i < SKY_W; i++) {
+    const [x, y, z] = direction(lat, ((i + 0.5) * 360) / SKY_W - 180);
+    const off = y + 0.07 * fbm(x * 3 + 70, y * 3, z * 3, 5);
+    const band = Math.exp(-((off / 0.13) ** 2));
+    const gas = clamp(0.52 + 1.15 * fbm(x * 8 + 300, y * 12, z * 8, 8, 0.6));
+    const lanes = ridged(x * 7 + 50, y * 15, z * 7, 7) * Math.exp(-(((off + 0.012) / 0.06) ** 2));
+    const dust = smooth(0.2, 0.62, lanes + 0.3 * fbm(x * 22, y * 34, z * 22, 6));
+    const warm = clamp(0.5 + 1.4 * fbm(x * 3 + 410, y * 3, z * 3, 3)) * band;
+    const tone = mix([96, 124, 190], [214, 176, 150], warm);
+    const glow = band * (0.25 + gas * gas * 1.25) * (1 - dust * 0.9) * edge;
+    for (let c = 0; c < 3; c++) sky[(j * SKY_W + i) * 3 + c] = clamp(tone[c] * glow, 0, 255);
+  }
+}
+
 mkdirSync(file(""), { recursive: true });
 const gray = (data) => sharp(data, { raw: { width: WIDTH, height: HEIGHT, channels: 1 } });
 const rgb = sharp(color, { raw: { width: WIDTH, height: HEIGHT, channels: 3 } });
@@ -224,8 +248,10 @@ await Promise.all([
   rgb.clone().resize(1024).webp({ quality: 78, effort: 6 }).toFile(file("planet-color-sm.webp")),
   gray(height).webp({ quality: 72, effort: 6 }).toFile(file("planet-height.webp")),
   gray(height).resize(1024).webp({ quality: 72, effort: 6 }).toFile(file("planet-height-sm.webp")),
+  sharp(sky, { raw: { width: SKY_W, height: SKY_H, channels: 3 } }).webp({ quality: 80, effort: 6 }).toFile(file("sky.webp")),
   gray(clouds).resize(1024).webp({ quality: 66, effort: 6 }).toFile(file("planet-clouds.webp")),
   gray(lights).resize(1024).webp({ quality: 66, effort: 6 }).toFile(file("planet-lights.webp")),
+  gray(coast).resize(1024).webp({ quality: 86, effort: 6 }).toFile(file("planet-coast.webp")),
   gray(ids).resize(1024, 512, { kernel: "nearest" }).toColourspace("b-w").png({ compressionLevel: 9 }).toFile(file("planet-modules.png")),
 ]);
 console.log("Textures written to public/universe");

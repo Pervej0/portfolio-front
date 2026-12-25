@@ -2,17 +2,28 @@ import data from "./modules.json";
 
 export type PortfolioModule = {
   id: string;
-  /** Position in planet-modules.png: pixel value = mapIndex * 32. */
+  /** Identifies the land in planet-modules.png. */
   mapIndex: number;
+  /** Name written on the land. */
   name: string;
+  /** Heading of the module's page. */
+  title: string;
   summary: string;
-  /** Null until a page or section exists for the module. */
-  href: string | null;
+  href: string;
   /** Percent of the planet's land, which expresses the module's importance. */
   landShare: number;
   lat: number;
   lon: number;
 };
 
-/** Also read by scripts/generate-planet.mjs. Rerun it after changing landShare, lat or lon. */
+/**
+ * In the order a recruiter reads. Also used by scripts/generate-planet.mjs:
+ * rerun it after changing landShare, lat or lon.
+ */
 export const modules: PortfolioModule[] = data;
+
+export function getModule(id: string): PortfolioModule {
+  const found = modules.find((m) => m.id === id);
+  if (!found) throw new Error(`Unknown module: ${id}`);
+  return found;
+}

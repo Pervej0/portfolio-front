@@ -1,39 +1,29 @@
-/* Homepage introduction. The planet is positioned here only: the 3D camera follows .planet-slot. */
-.universe-hero {
-  position: relative;
-  isolation: isolate;
+/* The index page: a full-screen view into space. */
+.universe-page {
+  position: fixed;
+  inset: 0;
   overflow: hidden;
+  /* Unlike hidden, clip also stops the browser scrolling to a focused name on the far side. */
+  overflow: clip;
   background: #03060d;
-  color: #d3deea;
 }
 
-.universe-content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: max(100vh, 44rem);
-  min-height: max(100svh, 44rem);
-  padding-top: 7rem;
-  padding-bottom: 2rem;
+.universe,
+.universe-canvas,
+.universe-fade {
+  position: absolute;
+  inset: 0;
 }
 
-.universe-intro {
-  max-width: 34rem;
-}
-
-/* Phone and tablet: introduction, then the whole planet, then the sections. */
+/* The 3D camera lines the planet up with this box, so its size and place are set only here. */
 .planet-slot {
-  --planet: min(78vw, 25rem);
+  --planet: min(80vh, 78vw);
+  --planet: min(80svh, 78vw);
   position: absolute;
   width: var(--planet);
   height: var(--planet);
   left: calc(50% - var(--planet) / 2);
-  bottom: 25.5rem;
-}
-
-.universe-intro {
-  margin-bottom: calc(min(78vw, 25rem) + 5rem);
+  top: calc(50% - var(--planet) / 2);
 }
 
 /* The poster includes the glow around the planet: the planet fills 1 / 1.3 of its width. */
@@ -44,102 +34,203 @@
   max-width: none;
   left: -15%;
   top: -15%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent);
+  mask-image: radial-gradient(closest-side, #000 82%, transparent);
 }
 
-.universe-modules {
-  margin-top: auto;
+.universe-canvas {
+  opacity: 0;
+  transition: opacity 900ms;
+}
+.universe[data-status="live"] .universe-canvas {
+  opacity: 1;
 }
 
-.universe-modules ul {
-  display: grid;
-  grid-template-columns: 1fr;
+.universe-fade {
+  background: #03060d;
+  opacity: 0;
+  pointer-events: none;
+}
+.universe[data-leaving] .universe-fade {
+  opacity: 1;
+  transition: opacity 420ms 430ms ease-in;
 }
 
-.universe-modules a {
+/* Names on the lands */
+.land-labels a {
   display: block;
-  min-height: 3.5rem;
-  padding: 0.45rem 0;
-  border-top: 1px solid rgb(169 188 207 / 0.24);
-  transition: border-color 160ms;
+  color: #fff;
+  text-align: center;
+  border-radius: 0.5rem;
 }
-
-.universe-modules a:hover {
-  border-color: #e9c88f;
-}
-
-.universe-button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0 1.4rem;
-  border-radius: 999px;
-  background: #e9c88f;
-  color: #14100a;
-  font-weight: 600;
-  transition: background-color 160ms;
-}
-
-.universe-button:hover {
-  background: #f5dcae;
-}
-
-.universe-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  text-decoration: underline;
-  text-decoration-color: rgb(233 200 143 / 0.55);
-  text-underline-offset: 0.35em;
-}
-
-.universe-link:hover {
-  text-decoration-color: #e9c88f;
-}
-
-.universe-hero a:focus-visible,
-.site-nav a:focus-visible,
-.site-nav button:focus-visible {
-  outline: 2px solid #e9c88f;
+.land-labels a:focus-visible,
+.contact-hub a:focus-visible {
+  outline: 2px solid #ffd693;
   outline-offset: 4px;
 }
-
-@media (min-width: 640px) {
-  .universe-modules ul {
-    grid-template-columns: repeat(3, 1fr);
-    column-gap: 1.5rem;
-  }
-  .planet-slot {
-    bottom: 14rem;
-  }
+.land-name {
+  display: block;
+  font-weight: 700;
+  line-height: 1.12;
 }
 
-@media (min-width: 1024px) {
-  .universe-content {
-    min-height: max(100vh, 42rem);
-    min-height: max(100svh, 42rem);
-  }
-  .universe-intro {
-    max-width: min(34rem, 40vw);
-    margin: auto 0;
-    padding-bottom: 2rem;
-  }
-  .universe-modules {
-    margin-top: 0;
-  }
-  .universe-modules ul {
-    grid-template-columns: repeat(6, 1fr);
-  }
+.universe[data-status="loading"] .land-labels {
+  opacity: 0;
+}
+.universe[data-status="live"] .land-labels li {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  /* The pointer goes through to the land below, so names can also be dragged. */
+  pointer-events: none;
+}
+.universe[data-status="live"] .land-labels a {
+  position: relative;
+  padding: 0.7rem;
+  text-shadow: 0 0 3px rgb(3 6 13 / 0.95), 0 1px 10px rgb(3 6 13 / 0.85), 0 0 26px rgb(3 6 13 / 0.6);
+}
+.universe[data-status="live"] [data-size="l"] .land-name {
+  font-size: clamp(1.2rem, 4.1vmin, 2.3rem);
+}
+.universe[data-status="live"] [data-size="m"] .land-name {
+  font-size: clamp(1.05rem, 3.1vmin, 1.75rem);
+}
+.universe[data-status="live"] [data-size="s"] .land-name {
+  max-width: 9.5em;
+  font-size: clamp(0.94rem, 2.4vmin, 1.35rem);
+}
+.universe[data-status="live"] [data-active] .land-name {
+  color: #ffd693;
+}
+.universe[data-status="live"] .land-summary {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 0.55rem);
+  width: 15rem;
+  transform: translateX(-50%);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms;
+}
+.universe[data-status="live"] [data-active] .land-summary {
+  opacity: 1;
+}
+.universe[data-leaving] .land-labels {
+  opacity: 0;
+  transition: opacity 260ms;
+}
+
+/* Without 3D: the still planet with the same links as a plain list over it. */
+.universe[data-status="static"] nav {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 1.5rem 1rem 6rem;
+}
+.universe[data-status="static"] .planet-poster {
+  opacity: 0.5;
+}
+.universe[data-status="static"] .land-labels {
+  display: grid;
+  gap: 0.4rem;
+}
+.universe[data-status="static"] .land-labels a {
+  padding: 0.6rem 1.2rem;
+  text-shadow: 0 0 8px #03060d;
+}
+.universe[data-status="static"] .land-name {
+  font-size: 1.3rem;
+}
+.universe[data-status="static"] .land-labels a:hover .land-name {
+  color: #ffd693;
+}
+
+/* Personal links, kept together */
+.contact-hub {
+  position: absolute;
+  z-index: 2;
+  right: max(1.25rem, env(safe-area-inset-right));
+  top: 50%;
+  transform: translateY(-50%);
+}
+.contact-hub ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.contact-hub a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: #d3deea;
+  transition: background-color 160ms, color 160ms;
+}
+.contact-hub a:hover {
+  background: #ffd693;
+  color: #14100a;
+}
+.contact-hub svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.contact-hub .hub-tip {
+  position: absolute;
+  right: calc(100% + 0.6rem);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.4rem;
+  background: #ffd693;
+  color: #14100a;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms;
+}
+.contact-hub a:hover .hub-tip,
+.contact-hub a:focus-visible .hub-tip {
+  opacity: 1;
+}
+
+@media (max-width: 1023px) and (orientation: portrait) {
   .planet-slot {
-    --planet: min(68vh, 46vw);
-    left: auto;
-    right: max(4vw, calc(50vw - 42rem));
-    top: calc(50% - var(--planet) / 2 - 2rem);
-    bottom: auto;
+    --planet: min(94vw, 62vh);
+    top: calc(47% - var(--planet) / 2);
+  }
+  .contact-hub {
+    right: 0;
+    left: 0;
+    top: auto;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    transform: none;
+  }
+  .contact-hub ul {
+    flex-direction: row;
+    justify-content: center;
+    gap: 0;
+  }
+  .contact-hub .hub-tip {
+    right: 50%;
+    top: auto;
+    bottom: calc(100% + 0.4rem);
+    transform: translateX(50%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .universe-hero * {
+  .universe *,
+  .universe-fade {
     transition: none !important;
   }
 }

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Open_Sans } from "next/font/google";
 import "../styles/globals.css";
+import "../styles/module.css";
 import Navbar from "@/shared/ui/Navbar";
 import Footer from "@/shared/ui/Footer";
+import SiteChrome from "@/components/navigation/SiteChrome";
 
 const openSans = Open_Sans({
   subsets: ["greek"],
@@ -11,7 +13,7 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Md Pervej Hossain | Full-Stack Web Developer",
+  title: "Md Pervej Hossain | Software & Data Engineer",
   description:
     "Hi, I'm Md Pervej Hossain — a passionate Full-Stack Web Developer skilled in Next.js, React, Node.js, and modern web technologies. Explore my portfolio, projects, experience, and achievements.",
   keywords: [
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Md Pervej Hossain | Full-Stack Web Developer",
+    title: "Md Pervej Hossain | Software & Data Engineer",
     description:
       "Portfolio of Md Pervej Hossain — professional Full-Stack Web Developer specializing in Next.js, React, Node.js, and modern web apps.",
     url: "https://www.mdpervejhossain.me",
@@ -65,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@Pervej00",
     creator: "@Pervej00",
-    title: "Md Pervej Hossain | Full-Stack Web Developer",
+    title: "Md Pervej Hossain | Software & Data Engineer",
     description:
       "Explore the portfolio and professional journey of Md Pervej Hossain — Full-Stack Web Developer skilled in Next.js and modern web technologies.",
     images: ["https://i.ibb.co.com/JRkTSzQC/Md-Pervej-Hossain-3.jpg"],
@@ -89,11 +91,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${openSans.className}`}>
-        <header>{<Navbar />}</header>
+        <SiteChrome>
+          <header>
+            <Navbar />
+          </header>
+        </SiteChrome>
         {children}
-        <footer>
-          <Footer />
-        </footer>
+        <SiteChrome>
+          <footer>
+            <Footer />
+          </footer>
+        </SiteChrome>
       </body>
     </html>
   );

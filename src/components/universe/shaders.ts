@@ -24,11 +24,23 @@ export const planetFragment = /* glsl */ `
   uniform vec3 uSun;
   uniform vec2 uTexel;
   uniform float uCloudShift;
+  uniform sampler2D uModules;
+  uniform sampler2D uCoast;
+  uniform float uActive;
+  uniform float uGlow;
 
   varying vec2 vUv;
   varying vec3 vNormalW;
   varying vec3 vEastW;
   varying vec3 vPositionW;
+
+  /** x: inside of the active land, y: its coastline. */
+  vec2 activeLand() {
+    float owner = floor(texture2D(uModules, vUv).r * 255.0 / 32.0 + 0.01);
+    if (uGlow < 0.004 || abs(owner - uActive) > 0.4) return vec2(0.0);
+    float coast = texture2D(uCoast, vUv).r - 0.5;
+    return vec2(smoothstep(-0.02, 0.05, coast), 1.0 - smoothstep(0.03, 0.085, abs(coast))) * uGlow;
+  }
 
   void main() {
     vec3 N = normalize(vNormalW);
@@ -52,7 +64,7 @@ export const planetFragment = /* glsl */ `
     vec2 toSun = vec2(dot(uSun, E), dot(uSun, U));
     float shadow = texture2D(uClouds, cloudUv + toSun * 0.005).r;
 
-    vec3 color = surface * (light * 2.15 * (1.0 - shadow * 0.45) + 0.012);
+    vec3 color = surface * (light * 2.15 * (1.0 - shadow * 0.45) + 0.02);
 
     vec3 H = normalize(uSun + V);
     float glint = pow(max(dot(N, H), 0.0), 60.0) * 0.32 + pow(max(dot(N, H), 0.0), 12.0) * 0.05;
@@ -69,6 +81,9 @@ export const planetFragment = /* glsl */ `
 
     float rim = pow(1.0 - max(dot(N, V), 0.0), 3.2);
     color += vec3(0.24, 0.5, 0.95) * rim * smoothstep(-0.2, 0.5, sun) * 0.75;
+
+    vec2 land = activeLand();
+    color += surface * land.x * (0.34 + 0.35 * day) + vec3(1.0, 0.76, 0.42) * (land.y * 0.75 + land.x * 0.035);
 
     gl_FragColor = vec4(color, 1.0);
     #include <colorspace_fragment>
@@ -87,10 +102,12 @@ export const atmosphereVertex = /* glsl */ `
 
 export const atmosphereFragment = /* glsl */ `
   uniform vec3 uSun;
+  uniform vec3 uCenter;
   varying vec3 vPositionW;
   void main() {
+    vec3 eye = cameraPosition - uCenter;
     vec3 ray = normalize(vPositionW - cameraPosition);
-    vec3 closest = cameraPosition - ray * dot(cameraPosition, ray);
+    vec3 closest = eye - ray * dot(eye, ray);
     float altitude = max(length(closest) - 1.0, 0.0);
     float glow = exp(-altitude * 38.0) * 0.5 + exp(-altitude * 14.0) * 0.05;
     float lit = smoothstep(-0.35, 0.6, dot(normalize(closest), uSun));
@@ -107,11 +124,15 @@ export const starsVertex = /* glsl */ `
   uniform float uTime;
   uniform float uPixelRatio;
   uniform float uDrift;
+  uniform vec3 uStream;
+  uniform vec3 uBox;
   varying vec3 vTint;
   varying float vAlpha;
   void main() {
     vec3 p = position;
     p += uDrift * vec3(sin(uTime * 0.11 + aPhase), cos(uTime * 0.09 + aPhase * 1.7), sin(uTime * 0.07 + aPhase * 2.3));
+    // Dust streams past and re-enters on the other side, so the globe appears to travel.
+    if (uBox.x > 0.0) p = mod(p + uStream * uTime + uBox * 0.5, uBox) - uBox * 0.5;
     vTint = aTint;
     vAlpha = 0.82 + 0.18 * sin(uTime * 0.8 + aPhase * 6.0);
     gl_PointSize = aSize * uPixelRatio;
@@ -127,6 +148,30 @@ export const starsFragment = /* glsl */ `
     float d = length(gl_PointCoord - 0.5) * 2.0;
     gl_FragColor = vec4(vTint, (1.0 - smoothstep(0.35, 1.0, d)) * vAlpha * uOpacity);
     #include <colorspace_fragment>
+  }
+`;
+
+export const skyVertex = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+export const skyFragment = /* glsl */ `
+  uniform sampler2D uSky;
+  varying vec2 vUv;
+  float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  void main() {
+    // The image covers 67.5 of the sky's 180 degrees. The rest is empty space.
+    float v = (vUv.y - 0.5) * (180.0 / 67.5) + 0.5;
+    vec3 band = texture2D(uSky, vec2(vUv.x, clamp(v, 0.002, 0.998))).rgb;
+    vec3 color = band * 0.62 + vec3(0.0009, 0.0018, 0.004);
+    gl_FragColor = vec4(color, 1.0);
+    #include <colorspace_fragment>
+    // Fine grain hides colour steps in the darkest areas.
+    gl_FragColor.rgb += (hash(gl_FragCoord.xy) - 0.5) / 160.0;
   }
 `;
 

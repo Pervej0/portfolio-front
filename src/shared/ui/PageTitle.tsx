@@ -20,9 +20,9 @@ export default function PageTitle({ pageName, imgSrc }: PageTitleProps) {
 
       {/* Content */}
       <div className="container relative h-full flex justify-center items-center z-10">
-        <h3 className="md:text-3xl text-2xl uppercase text-white">
+        <h1 className="md:text-3xl text-2xl uppercase text-white">
           {pageName}
-        </h3>
+        </h1>
       </div>
     </section>
   );

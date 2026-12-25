@@ -13,9 +13,10 @@ import {
 } from "@/components/ui/drawer";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { navigation } from "@/content/navigation";
 import React from "react";
 
-const MobileNavbar = ({ handleContactClick }: any) => {
+const MobileNavbar = () => {
   return (
     <Drawer direction="left">
       <DrawerTrigger asChild>
@@ -34,35 +35,16 @@ const MobileNavbar = ({ handleContactClick }: any) => {
             <div className="p-4 pb-0">
               <div className="mt-3 h-auto">
                 <div className="flex flex-col items-center justify-center">
-                  <div className="w-full mx-auto pb-3 text-center border-b">
-                    <Link className="font-openSans text-md" href="/">
-                      Home
-                    </Link>
-                  </div>
-                  <div className="w-full mx-auto py-3 text-center border-b">
-                    <Link className="font-openSans text-md" href="/about">
-                      About
-                    </Link>
-                  </div>
-                  <div className="w-full mx-auto py-3 text-center border-b">
-                    <Link className="font-openSans text-md" href="/blogs">
-                      Articles
-                    </Link>
-                  </div>
-                  <div className="w-full mx-auto py-3 text-center border-b">
-                    <Link className="font-openSans text-md" href="/experience">
-                      Experiences
-                    </Link>
-                  </div>
-                  <div className="w-full mx-auto py-3 text-center">
-                    <a
-                      href="#contact"
-                      onClick={handleContactClick}
-                      className="font-openSans text-lg"
-                    >
-                      Get in Touch
-                    </a>
-                  </div>
+                  {navigation.map(({ name, href }) => (
+                    <DrawerClose key={href} asChild>
+                      <Link
+                        className="block w-full border-b py-3 text-center text-lg"
+                        href={href}
+                      >
+                        {name}
+                      </Link>
+                    </DrawerClose>
+                  ))}
                 </div>
               </div>
             </div>
