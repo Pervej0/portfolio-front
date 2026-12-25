@@ -20,12 +20,12 @@ Tests so far ran in desktop Chrome with software rendering. Nothing has been mea
 
 ## 1. Vision and objectives
 
-**The index page is a globe moving through space, with a short line-up of who Pervej is.** A recruiter who opens the portfolio feels they are looking at a planet from space. That planet is Pervej's professional identity, and its lands are the sections of his portfolio.
+**The index page is a globe moving through space, and nothing else until the visitor asks.** A recruiter who opens the portfolio feels they are looking at a planet from space. That planet is Pervej's professional identity, and its lands are the sections of his portfolio.
 
 Rules for the index page:
 
 1. No header, no footer and no scrolling.
-2. The top corner states name, current role, company and location, so a recruiter knows at once whose portfolio this is. The full introduction stays behind the spaceship icon until asked for.
+2. The introduction (name, role, company, location, résumé, profiles) opens from the spaceship icon on the left.
 3. The module names are written on the lands. A one-line description appears while a land is pointed at.
 4. Personal links are one group of icons.
 5. The planet, stars, dust, rocks and shooting stars are always in motion.
@@ -36,7 +36,7 @@ Rules for every other page: readable first, professional, no 3D.
 
 | Step | What happens |
 |---|---|
-| Arrive | The camera flies in from far away. Name, current role, company and location are readable at once. The globe floats in front of the Milky Way. Experience and Projects face the visitor, with Contact Us above them |
+| Arrive | The camera flies in from far away. The globe floats in front of the Milky Way. Experience and Projects face the visitor, with Contact Us above them |
 | Watch | The globe turns once in about 75 seconds. Technical Skills, About Me, then Education and Activities come into view |
 | Introduce | Click the spaceship on the left: it flies across the screen and uncovers the full introduction, while the globe moves aside |
 | Explore | Scroll or pinch to zoom, move the mouse to look around, drag to turn the globe. Point at a land: it stops, its coast lights up and its description appears |
@@ -153,7 +153,7 @@ src/
       Globe.tsx            Planet, interaction, camera, name placement
       SpaceBackdrop.tsx    Milky Way, stars, dust
       Asteroids.tsx  ShootingStars.tsx
-      IntroDeck.tsx  Spaceship.tsx   Identity block, introduction, ship
+      IntroDeck.tsx  Spaceship.tsx   Introduction and ship
       moduleMap.ts  usePlanetTextures.ts  shaders.ts
     navigation/            ContactHub, ModulePage, SiteChrome, LinkIcon
   store/useGlobeStore.ts
@@ -196,7 +196,7 @@ Names stay at 15 px or more before perspective scaling.
 
 ## 15. Accessibility
 
-- **[Completed]** Module names are real links in recruiter order. Visible focus, reduced motion, labelled icons and form fields, one main heading per page.
+- **[Completed]** Module names are real links in recruiter order. Visible focus, reduced motion, labelled icons and form fields, one main heading per page (hidden on the index).
 - **[Planned]** Automated axe scan and a screen reader pass.
 
 ## 16. Errors and fallback [Completed]
@@ -228,7 +228,7 @@ Names stay at 15 px or more before perspective scaling.
 | 5. Navigation and contact hub | Header, mobile menu, footer, hub, redirects | **[Completed]** |
 | 6. Optimization and testing | Real devices, Safari and Firefox, axe, media compression, cleanup | **[Planned]** |
 
-An earlier version of Phase 2 placed an introduction beside the globe and the old sections below it. The owner rejected it on 2026-12-25 in favor of the globe-only index described here, and then asked for the short identity block.
+An earlier version of Phase 2 placed an introduction beside the globe and the old sections below it. The owner rejected it on 2026-12-25 in favor of the globe-only index described here, and later had the identity block in the corner replaced by the spaceship introduction.
 
 **No longer used, waiting for the owner's approval to delete:** `components/canvas/*`, `components/ui/UniverseHUD.tsx`, `store/useUniverseStore.ts`, `lib/geoUtils.ts`, `styles/Banner.css`, `shared/ui/Banner.tsx`, `shared/ui/SocialIcon.tsx`, `shared/ui/CustomContainer.tsx`, `components/about/education.tsx`, and in `components/home/`: `About.tsx`, `AboutSection.tsx`, `skills/*`, `professionalExperiences/*`, `blogs/blogs.tsx`, `projects/Projects.tsx`, `projects/ProjectShowcase.tsx`.
 
@@ -257,7 +257,7 @@ An earlier version of Phase 2 placed an introduction beside the globe and the ol
 | Criterion | Status |
 |---|---|
 | Index is a full-screen moving globe with no header or footer | Met |
-| Name, current role, company and location visible at first sight | Met |
+| Name, current role, company and location open from the spaceship | Met |
 | Shooting stars and particles move around it | Met |
 | Seven named lands, sized by importance | Met |
 | Hover identifies a land, click opens its page | Met |

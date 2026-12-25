@@ -159,56 +159,19 @@
   color: #ffd693;
 }
 
-/* Who this is. The pointer passes through, so the globe can be dragged from here too. */
-.identity {
-  position: absolute;
-  z-index: 2;
-  left: max(1.75rem, env(safe-area-inset-left));
-  top: max(1.5rem, env(safe-area-inset-top));
-  color: #d3deea;
-  font-size: 1rem;
-  line-height: 1.5;
-  text-shadow: 0 0 4px rgb(3 6 13 / 0.9), 0 1px 12px rgb(3 6 13 / 0.8);
-  pointer-events: none;
-}
-/* Darkens the globe behind the text when zoomed in. Invisible against empty space. */
-.identity::before,
+/* Darkens the globe behind the icons when zoomed in. Invisible against empty space. */
 .contact-hub::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -4rem -7rem -4.5rem -5rem;
+  inset: -4rem -3rem;
   background: radial-gradient(closest-side, rgb(3 6 13 / 0.8), rgb(3 6 13 / 0.55) 55%, transparent);
   pointer-events: none;
-}
-.contact-hub::before {
-  inset: -4rem -3rem;
-}
-.identity h1 {
-  color: #fff;
-  font-size: clamp(1.4rem, 2.1vw, 1.9rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-.identity-role {
-  margin-top: 0.3rem;
-  color: #ffd693;
-  font-size: 1.1rem;
-  font-weight: 600;
 }
 .universe[data-leaving] ~ .intro-deck,
 .universe[data-leaving] ~ .contact-hub {
   opacity: 0;
   transition: opacity 260ms;
-}
-
-.identity {
-  transition: opacity 300ms 500ms;
-}
-.intro-deck[data-open] .identity {
-  opacity: 0;
-  transition-delay: 0ms;
 }
 
 /* Spaceship: opens the introduction */
@@ -449,15 +412,7 @@
 @media (max-width: 1023px) and (orientation: portrait) {
   .planet-slot {
     --planet: min(94vw, 62vh);
-    top: calc(51% - var(--planet) / 2);
-  }
-  .identity {
-    left: 1rem;
-    right: 1rem;
-    text-align: center;
-  }
-  .universe[data-status="static"] nav {
-    padding-top: 9.5rem;
+    top: calc(47% - var(--planet) / 2);
   }
   .ship-dock {
     left: 1rem;
@@ -474,9 +429,6 @@
     left: calc(100% + 0.7rem);
     top: auto;
     transform: none;
-  }
-  .identity::before {
-    inset: -2rem 0 -2.5rem;
   }
   .contact-hub::before {
     inset: -2.5rem -1rem;

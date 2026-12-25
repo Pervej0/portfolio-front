@@ -10,7 +10,7 @@ const FLIGHT_MS = 1150;
 const shown = ["github", "leetcode", "hackerrank"];
 
 /**
- * Who this is. A short identity block is always readable; the spaceship opens the full introduction.
+ * The spaceship opens the introduction.
  * The ship flies along the text and uncovers it, while the globe moves aside (see Globe.tsx).
  */
 export default function IntroDeck() {
@@ -68,12 +68,10 @@ export default function IntroDeck() {
 
   return (
     <div className="intro-deck" data-open={open ? "" : undefined}>
-      <div className="identity">
-        <h1>{profile.name}</h1>
-        <p className="identity-role">{profile.role}</p>
-        <p>{profile.company}</p>
-        <p>{profile.place}</p>
-      </div>
+      {/* For search engines and screen readers. Visitors see the name in the introduction. */}
+      <h1 className="sr-only">
+        {profile.name}, {profile.role} at {profile.company}
+      </h1>
 
       <button
         ref={dock}
