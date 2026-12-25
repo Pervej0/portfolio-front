@@ -19,13 +19,15 @@ const MobileNavbar = ({ handleContactClick }: any) => {
   return (
     <Drawer direction="left">
       <DrawerTrigger asChild>
-        <Menu />
+        <button type="button" aria-label="Open menu" className="p-2">
+          <Menu />
+        </button>
       </DrawerTrigger>
       <DrawerContent className="top-0 mt-0 mr-[0] sm:mr-[55%] md:mr-[70%] px-3 rounded-t-none rounded-[10px]">
         <div className="mx-auto w-full max-w-sm">
           <div className="mx-auto w-full max-w-sm">
             <DrawerClose asChild className="flex justify-end ml-auto">
-              <Button variant="outline">
+              <Button variant="outline" aria-label="Close menu">
                 <X />
               </Button>
             </DrawerClose>
@@ -33,7 +35,7 @@ const MobileNavbar = ({ handleContactClick }: any) => {
               <div className="mt-3 h-auto">
                 <div className="flex flex-col items-center justify-center">
                   <div className="w-full mx-auto pb-3 text-center border-b">
-                    <Link className="font-openSans text-md" href="/home">
+                    <Link className="font-openSans text-md" href="/">
                       Home
                     </Link>
                   </div>

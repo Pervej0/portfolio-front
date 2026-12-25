@@ -3,14 +3,14 @@ import ThumbsUpBox from "@/components/blog/ThumbsUpBox";
 import PageTitle from "@/shared/ui/PageTitle";
 import Image from "next/image";
 import React from "react";
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+import { notFound } from "next/navigation";
+import { findBlog } from "@/lib/blogs";
+
+export const dynamic = "force-dynamic";
 
 const page = async ({ params }: { params: { slug: string } }) => {
-  const data = await fetch(`${baseUrl}/api/blogs/${params.slug}`, {
-    cache: "no-store",
-  });
-
-  const blog = await data.json();
+  const blog = await findBlog(params.slug);
+  if (!blog) notFound();
   const { title, like, author, desc, img, tags, _id } = blog;
   return (
     <>
@@ -28,7 +28,7 @@ const page = async ({ params }: { params: { slug: string } }) => {
         <Image src={img} alt="" width={100} height={100} />
         <div className="flex items-center mt-6">
           <h5>Tags: &nbsp;</h5>
-          {tags.map((item: string, idx: number) => (
+          {tags?.map((item: string, idx: number) => (
             <span key={idx}>{item} |&nbsp;</span>
           ))}
         </div>

@@ -88,7 +88,10 @@ const AboutPage = () => {
   return (
     <>
       <PageTitle pageName="My Story" imgSrc={images.MyStory.src} />
-      <section className="relative my-16 py-16 overflow-hidden">
+      <section
+        id="education"
+        className="relative my-16 py-16 overflow-hidden"
+      >
         {/* Central Vertical Line */}
         <div className="absolute left-1/2 top-0 h-full w-1 bg-[#3f3f3f] -translate-x-1/2"></div>
 

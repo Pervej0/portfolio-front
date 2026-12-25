@@ -106,3 +106,8 @@ html {
   color: white;
   text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.6);
 }
+
+/* Keeps section headings clear of the fixed menu after an in-page jump. */
+html {
+  scroll-padding-top: 4.5rem;
+}

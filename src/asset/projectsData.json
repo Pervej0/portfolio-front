@@ -51,7 +51,7 @@
     "serverCode": "https://github.com/Pervej0/glass-store-server",
     "description": [
       "Build front-end with JavaScript/React/Tailwind and others packages. And developed backend and database with Node.js/Express/Mongo dB atlas.",
-      "Implemented dual dashboard for admin and user (to see admin panel login with: admin@admin.com/123456).",
+      "Implemented dual dashboard for admin and user.",
       "On the user dashboard they would be able to view & delete their previous ordered product. And also, all give their feedback on the “Add Review” page."
     ]
   },
@@ -70,7 +70,7 @@
     "clientCode": "https://github.com/Pervej0/hello-sky-client",
     "serverCode": "https://github.com/Pervej0/hello-sky-server",
     "description": [
-      "The application is built on the MERN stack with a variety of functionalities that can be interacted with by the users and admin. (Admin Access info-admin@admin.com/123456)",
+      "The application is built on the MERN stack with a variety of functionalities that can be interacted with by the users and admin.",
       "Material UI with Styled Components let me intense options to make the UI better in experience.",
       "The authentication applied with Firebase as well as used Google provider to sign in. For the backend, MVC structure followed which makes my code more organized and furnished."
     ]

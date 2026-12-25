@@ -13,7 +13,7 @@ import { Textarea } from "../ui/textarea";
 import { House, Mail, Phone } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import { Toaster, toast } from "sonner";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Name must be at least 2 characters long"),
@@ -26,13 +26,12 @@ type FormData = z.infer<typeof formSchema>;
 const Contact = () => {
   const form = useRef<HTMLFormElement>(null);
   const pathname = usePathname();
-  const searchParams = useSearchParams();
 
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<FormData>({
     resolver: zodResolver(formSchema),
   });
@@ -46,8 +45,8 @@ const Contact = () => {
     }
   }, [pathname]);
 
-  const onSubmit = (data: FormData) => {
-    emailjs
+  const onSubmit = () => {
+    return emailjs
       .sendForm(
         process.env.EMAIL_SERVICE_ID as string,
         process.env.CONTACT_EMAIL_TEMP_ID as string,
@@ -58,14 +57,15 @@ const Contact = () => {
       )
       .then(
         () => {
-          toast("Successfully message sent!");
-          console.log("SUCCESS!");
+          toast.success("Message sent. Thank you, I will reply by email.");
           reset();
         },
         (error: any) => {
-          toast(error.text || "There is an error to sent your message!");
-          console.log("FAILED...", error);
-          reset();
+          // Keep what the visitor typed so nothing is lost.
+          console.error("Contact form failed:", error);
+          toast.error(
+            "Your message was not sent. Try again, or email mdpervejhossain0@gmail.com."
+          );
         }
       );
   };
@@ -93,7 +93,7 @@ const Contact = () => {
                     )}
                   </div>
                   <div>
-                    <Label htmlFor="name">Email</Label>
+                    <Label htmlFor="email">Email</Label>
                     <Input id="email" type="email" {...register("email")} />
                     {errors.email && (
                       <p className="text-red-500 text-sm pt-1">
@@ -104,6 +104,7 @@ const Contact = () => {
                   <div>
                     <Textarea
                       id="message"
+                      aria-label="Message"
                       placeholder="Message here"
                       className="resize-none"
                       {...register("message")}
@@ -116,9 +117,10 @@ const Contact = () => {
                   </div>
                   <Button
                     type="submit"
+                    disabled={isSubmitting}
                     className="uppercase px-6 border-2 rounded"
                   >
-                    Send Message
+                    {isSubmitting ? "Sending..." : "Send Message"}
                   </Button>
                 </form>
               </CardContent>
@@ -146,7 +148,9 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="text-xl tracking-wider mb-2">Phone</h3>
-                    <h6 className="text-md">+88 01685445764</h6>
+                    <h6 className="text-md">
+                      <a href="tel:+8801685445764">+88 01685445764</a>
+                    </h6>
                   </div>
                 </div>
                 <div className="flex items-center gap-x-8">
@@ -157,7 +161,11 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="text-xl tracking-wider mb-2">Email</h3>
-                    <h6 className="text-md">mdpervejhossain0@gmail.com</h6>
+                    <h6 className="text-md">
+                      <a href="mailto:mdpervejhossain0@gmail.com">
+                        mdpervejhossain0@gmail.com
+                      </a>
+                    </h6>
                   </div>
                 </div>
               </div>

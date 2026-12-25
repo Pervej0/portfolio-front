@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import clientPromise from "@/lib/mongodb";
+import { rejectUnlessAdmin } from "@/lib/adminAuth";
+import { blogCollection, findBlogs } from "@/lib/blogs";
+
+export const dynamic = "force-dynamic";
 
 type BlogType = {
   author: string;
@@ -37,10 +40,7 @@ function validateBlog(blog: BlogType) {
 // GET all blogs
 export async function GET(req: NextRequest) {
   try {
-    const client = await clientPromise;
-    const db = client.db("my_profile");
-    const blogs = await db.collection("blogs").find({}).toArray();
-    return NextResponse.json(blogs);
+    return NextResponse.json(await findBlogs());
   } catch (error) {
     return NextResponse.json(
       { error: "Failed to fetch blogs" },
@@ -49,11 +49,12 @@ export async function GET(req: NextRequest) {
   }
 }
 
-// POST a new blog
+// POST a new blog (admin only)
 export async function POST(req: NextRequest) {
+  const rejected = rejectUnlessAdmin(req);
+  if (rejected) return rejected;
+
   try {
-    const client = await clientPromise;
-    const db = client.db("my_profile");
     const blog: BlogType = await req.json();
 
     const errorMsg = validateBlog(blog);
@@ -61,7 +62,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: errorMsg }, { status: 400 });
     }
 
-    const result = await db.collection("blogs").insertOne({
+    const result = await (await blogCollection()).insertOne({
       ...blog,
       createdAt: new Date(),
     });

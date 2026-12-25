@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import clientPromise from "@/lib/mongodb";
+import { rejectUnlessAdmin } from "@/lib/adminAuth";
+import { blogCollection, findBlog } from "@/lib/blogs";
 import { ObjectId } from "mongodb";
 
 type BlogType = {
@@ -35,12 +36,7 @@ export async function GET(
   { params }: { params: { id: string } }
 ) {
   try {
-    const client = await clientPromise;
-    const db = client.db("my_profile");
-
-    const blog = await db
-      .collection("blogs")
-      .findOne({ _id: new ObjectId(params.id) });
+    const blog = await findBlog(params.id);
 
     if (!blog) {
       return NextResponse.json({ error: "Blog not found" }, { status: 404 });
@@ -55,26 +51,29 @@ export async function GET(
   }
 }
 
-// PUT update single blog
+// PUT update single blog (admin only)
 export async function PUT(
   req: NextRequest,
   { params }: { params: { id: string } }
 ) {
+  const rejected = rejectUnlessAdmin(req);
+  if (rejected) return rejected;
+  if (!ObjectId.isValid(params.id))
+    return NextResponse.json({ error: "Blog not found" }, { status: 404 });
+
   try {
-    const body: BlogType = await req.json();
-    // const errorMsg = validateBlog(body);
-    // if (errorMsg)
-    //   return NextResponse.json({ error: errorMsg }, { status: 400 });
+    const { author, title, comment, like, img, tags, desc }: BlogType =
+      await req.json();
+    const body = { author, title, comment, like, img, tags, desc };
+    const errorMsg = validateBlog(body);
+    if (errorMsg)
+      return NextResponse.json({ error: errorMsg }, { status: 400 });
 
-    const client = await clientPromise;
-    const db = client.db("my_profile");
-
-    const result = await db
-      .collection("blogs")
-      .updateOne(
-        { _id: new ObjectId(params.id) },
-        { $set: { ...body, updatedAt: new Date() } }
-      );
+    const blogs = await blogCollection();
+    const result = await blogs.updateOne(
+      { _id: new ObjectId(params.id) },
+      { $set: { ...body, updatedAt: new Date() } }
+    );
 
     if (result.matchedCount === 0)
       return NextResponse.json({ error: "Blog not found" }, { status: 404 });
