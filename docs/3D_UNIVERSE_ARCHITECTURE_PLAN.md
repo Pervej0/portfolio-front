@@ -20,14 +20,15 @@ Tests so far ran in desktop Chrome with software rendering. Nothing has been mea
 
 ## 1. Vision and objectives
 
-**The index page is a globe moving through space, and nothing else.** A recruiter who opens the portfolio feels they are looking at a planet from space. That planet is Pervej's professional identity, and its lands are the sections of his portfolio.
+**The index page is a globe moving through space, with a short line-up of who Pervej is.** A recruiter who opens the portfolio feels they are looking at a planet from space. That planet is Pervej's professional identity, and its lands are the sections of his portfolio.
 
 Rules for the index page:
 
-1. No header, no footer, no introduction text and no scrolling.
-2. The only words are the module names on the lands. A one-line description appears while a land is pointed at.
-3. The only other element is one group of icons for personal links.
-4. The planet, stars, dust, rocks and shooting stars are always in motion.
+1. No header, no footer and no scrolling.
+2. The top corner states name, current role, company and location, so a recruiter knows at once whose portfolio this is. Nothing more is added there.
+3. The module names are written on the lands. A one-line description appears while a land is pointed at.
+4. Personal links are one group of icons.
+5. The planet, stars, dust, rocks and shooting stars are always in motion.
 
 Rules for every other page: readable first, professional, no 3D.
 
@@ -35,7 +36,7 @@ Rules for every other page: readable first, professional, no 3D.
 
 | Step | What happens |
 |---|---|
-| Arrive | The globe floats in front of the Milky Way. Experience and Projects face the visitor, with Contact Us above them |
+| Arrive | Name, current role, company and location are readable at once. The globe floats in front of the Milky Way. Experience and Projects face the visitor, with Contact Us above them |
 | Watch | The globe turns once in about 75 seconds. Technical Skills, About Me, then Education and Activities come into view |
 | Explore | Drag to turn the globe. Point at a land: it stops, its coast lights up and its description appears |
 | Choose | Click a land: the camera flies toward it and its page opens |
@@ -188,7 +189,7 @@ Names stay at 15 px or more before perspective scaling.
 
 ## 15. Accessibility
 
-- **[Completed]** Module names are real links in recruiter order. Visible focus, reduced motion, labelled icons and form fields, one main heading per page (hidden on the index).
+- **[Completed]** Module names are real links in recruiter order. Visible focus, reduced motion, labelled icons and form fields, one main heading per page.
 - **[Planned]** Automated axe scan and a screen reader pass.
 
 ## 16. Errors and fallback [Completed]
@@ -220,7 +221,7 @@ Names stay at 15 px or more before perspective scaling.
 | 5. Navigation and contact hub | Header, mobile menu, footer, hub, redirects | **[Completed]** |
 | 6. Optimization and testing | Real devices, Safari and Firefox, axe, media compression, cleanup | **[Planned]** |
 
-An earlier version of Phase 2 placed an introduction beside the globe and the old sections below it. The owner rejected it on 2026-12-25 in favor of the globe-only index described here.
+An earlier version of Phase 2 placed an introduction beside the globe and the old sections below it. The owner rejected it on 2026-12-25 in favor of the globe-only index described here, and then asked for the short identity block.
 
 **No longer used, waiting for the owner's approval to delete:** `components/canvas/*`, `components/ui/UniverseHUD.tsx`, `store/useUniverseStore.ts`, `lib/geoUtils.ts`, `styles/Banner.css`, `shared/ui/Banner.tsx`, `shared/ui/SocialIcon.tsx`, `shared/ui/CustomContainer.tsx`, `components/about/education.tsx`, and in `components/home/`: `About.tsx`, `AboutSection.tsx`, `skills/*`, `professionalExperiences/*`, `blogs/blogs.tsx`, `projects/Projects.tsx`, `projects/ProjectShowcase.tsx`.
 
@@ -248,7 +249,8 @@ An earlier version of Phase 2 placed an introduction beside the globe and the ol
 
 | Criterion | Status |
 |---|---|
-| Index is a full-screen moving globe with no header, footer or introduction | Met |
+| Index is a full-screen moving globe with no header or footer | Met |
+| Name, current role, company and location visible at first sight | Met |
 | Shooting stars and particles move around it | Met |
 | Seven named lands, sized by importance | Met |
 | Hover identifies a land, click opens its page | Met |
@@ -261,7 +263,7 @@ An earlier version of Phase 2 placed an introduction beside the globe and the ol
 
 | # | Decision | Current choice |
 |---|---|---|
-| 1 | Current employer, start date and location | Not shown. The newest listed job is Cubix Technology, 2025 |
+| 1 | Be Data Solutions: start date and responsibilities | Listed as the current role, without a date or duties until the owner supplies them |
 | 2 | Skill levels | Three groups based on the levels in the old skill cards, without percentages |
 | 3 | Star self-ratings on the old About section | Not carried over. Their texts are kept |
 | 4 | British Council work | Under Experience |

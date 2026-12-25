@@ -1,7 +1,8 @@
 export const profile = {
   name: "Md Pervej Hossain",
-  role: "Software & Data Engineer",
-  place: "Dhaka, Bangladesh",
+  role: "Software and Data Engineer",
+  company: "Be Data Solutions",
+  place: "Shyamoli, Dhaka, Bangladesh",
   address: "Cha-95/2/B, North Badda, Dhaka, Bangladesh",
   photo: "https://i.ibb.co.com/JRkTSzQC/Md-Pervej-Hossain-3.jpg",
   story: [

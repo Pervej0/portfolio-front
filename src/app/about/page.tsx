@@ -7,7 +7,7 @@ import { profile } from "@/content/profile";
 
 export const metadata: Metadata = {
   title: "About Me | Md Pervej Hossain",
-  description: "Background, goals and way of working of Md Pervej Hossain, Software & Data Engineer from Dhaka.",
+  description: "Background, goals and way of working of Md Pervej Hossain, Software and Data Engineer at Be Data Solutions, Dhaka.",
   alternates: { canonical: "/about" },
 };
 
@@ -19,7 +19,9 @@ export default function AboutPage() {
         <div className="space-y-5">
           <h2 className="!mb-0">{profile.name}</h2>
           <p className="tags !mt-1">
-            {profile.role}, {profile.place}
+            {profile.role} at {profile.company}
+            <br />
+            {profile.place}
           </p>
           {profile.story.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>

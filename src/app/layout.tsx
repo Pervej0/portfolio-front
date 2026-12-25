@@ -13,9 +13,9 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Md Pervej Hossain | Software & Data Engineer",
+  title: "Md Pervej Hossain | Software and Data Engineer",
   description:
-    "Hi, I'm Md Pervej Hossain — a passionate Full-Stack Web Developer skilled in Next.js, React, Node.js, and modern web technologies. Explore my portfolio, projects, experience, and achievements.",
+    "Hi, I'm Md Pervej Hossain — a passionate Software and Data Engineer skilled in Next.js, React, Node.js, and modern web technologies. Explore my portfolio, projects, experience, and achievements.",
   keywords: [
     "Md Pervej Hossain",
     "Pervej Hossain",
@@ -45,9 +45,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Md Pervej Hossain | Software & Data Engineer",
+    title: "Md Pervej Hossain | Software and Data Engineer",
     description:
-      "Portfolio of Md Pervej Hossain — professional Full-Stack Web Developer specializing in Next.js, React, Node.js, and modern web apps.",
+      "Portfolio of Md Pervej Hossain — professional Software and Data Engineer specializing in Next.js, React, Node.js, and modern web apps.",
     url: "https://www.mdpervejhossain.me",
     siteName: "Md Pervej Hossain Portfolio",
     images: [
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
         url: "https://i.ibb.co.com/JRkTSzQC/Md-Pervej-Hossain-3.jpg",
         width: 1200,
         height: 630,
-        alt: "Md Pervej Hossain — Full-Stack Web Developer",
+        alt: "Md Pervej Hossain — Software and Data Engineer",
       },
     ],
     locale: "en_US",
@@ -67,9 +67,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@Pervej00",
     creator: "@Pervej00",
-    title: "Md Pervej Hossain | Software & Data Engineer",
+    title: "Md Pervej Hossain | Software and Data Engineer",
     description:
-      "Explore the portfolio and professional journey of Md Pervej Hossain — Full-Stack Web Developer skilled in Next.js and modern web technologies.",
+      "Explore the portfolio and professional journey of Md Pervej Hossain — Software and Data Engineer skilled in Next.js and modern web technologies.",
     images: ["https://i.ibb.co.com/JRkTSzQC/Md-Pervej-Hossain-3.jpg"],
   },
 

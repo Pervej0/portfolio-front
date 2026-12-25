@@ -151,6 +151,37 @@
   color: #ffd693;
 }
 
+/* Who this is. The pointer passes through, so the globe can be dragged from here too. */
+.identity {
+  position: absolute;
+  z-index: 2;
+  left: max(1.75rem, env(safe-area-inset-left));
+  top: max(1.5rem, env(safe-area-inset-top));
+  color: #d3deea;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-shadow: 0 0 4px rgb(3 6 13 / 0.9), 0 1px 12px rgb(3 6 13 / 0.8);
+  pointer-events: none;
+}
+.identity h1 {
+  color: #fff;
+  font-size: clamp(1.4rem, 2.1vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.identity-role {
+  margin-top: 0.3rem;
+  color: #ffd693;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.universe[data-leaving] ~ .identity,
+.universe[data-leaving] ~ .contact-hub {
+  opacity: 0;
+  transition: opacity 260ms;
+}
+
 /* Personal links, kept together */
 .contact-hub {
   position: absolute;
@@ -206,7 +237,15 @@
 @media (max-width: 1023px) and (orientation: portrait) {
   .planet-slot {
     --planet: min(94vw, 62vh);
-    top: calc(47% - var(--planet) / 2);
+    top: calc(51% - var(--planet) / 2);
+  }
+  .identity {
+    left: 1rem;
+    right: 1rem;
+    text-align: center;
+  }
+  .universe[data-status="static"] nav {
+    padding-top: 9.5rem;
   }
   .contact-hub {
     right: 0;

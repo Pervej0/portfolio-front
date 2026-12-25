@@ -1,6 +1,28 @@
 import { BritishCouncilIcon, CubixTechnologyIcon, GenexIcon, TunicaIcon } from "@/asset";
 
-export const experiences = [
+type Experience = {
+  company: string;
+  logo: string | null;
+  position: string;
+  period: string;
+  location: string | null;
+  points: string[];
+  reflection: string | null;
+  tags: string[];
+};
+
+export const experiences: Experience[] = [
+  {
+    company: "Be Data Solutions",
+    logo: null,
+    position: "Software and Data Engineer",
+    period: "Current role",
+    location: "Shyamoli, Dhaka, Bangladesh",
+    // Add responsibilities here when Pervej supplies them.
+    points: [],
+    reflection: null,
+    tags: [],
+  },
   {
     company: "Cubix Technology",
     logo: CubixTechnologyIcon,
