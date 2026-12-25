@@ -1,18 +1,17 @@
 import Image from "next/image";
-import React, { useState } from "react";
-import { ThumbsUp } from "lucide-react";
+import React from "react";
+import { unstable_noStore as noStore } from "next/cache";
 import Blog from "./blog";
 import Link from "next/link";
 import CustomContainer from "@/shared/ui/CustomContainer";
 import { Button } from "@/components/ui/button";
 import ThumbsUpBox from "@/components/blog/ThumbsUpBox";
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+import { findBlogs } from "@/lib/blogs";
 
 const Blogs = async () => {
-  const data = await fetch(`${baseUrl}/api/blogs`, {
-    cache: "no-store",
-  });
-  const blogs = await data?.json();
+  noStore();
+  // The rest of the homepage must not depend on the blog database.
+  const blogs = await findBlogs().catch(() => []);
 
   if (!blogs[0]) return <></>;
 
@@ -22,7 +21,7 @@ const Blogs = async () => {
     <div className="py-6">
       <CustomContainer
         title="Blogs & Articles"
-        className="min-h-screen pt-10 px-4 md:px-auto"
+        className="pt-10 px-4 md:px-auto"
       >
         <div className="flex md:flex-row flex-col gap-6 gap-x-8 justify-between items-center md:mt-10">
           <div className="md:w-8/12 w-full flex flex-col items-center">

@@ -1,0 +1,9 @@
+[
+  { "id": "experience", "mapIndex": 1, "name": "Experience", "summary": "Roles, responsibilities and what I delivered", "href": "/#experiences_section", "landShare": 22, "lat": 0, "lon": 0 },
+  { "id": "projects", "mapIndex": 2, "name": "Projects", "summary": "Full-stack applications with live demos and code", "href": "/#showcase_section", "landShare": 22, "lat": 0, "lon": 178 },
+  { "id": "skills", "mapIndex": 3, "name": "Skills", "summary": "Languages, frameworks and databases I work with", "href": "/#skills_section", "landShare": 16, "lat": 0, "lon": -71 },
+  { "id": "about", "mapIndex": 4, "name": "About me", "summary": "Background, goals and how I work", "href": "/about", "landShare": 14, "lat": 0, "lon": 108 },
+  { "id": "education", "mapIndex": 5, "name": "Education", "summary": "Degrees, diploma and bootcamps", "href": "/about#education", "landShare": 10, "lat": 48, "lon": -126 },
+  { "id": "activities", "mapIndex": 6, "name": "Activities", "summary": "Leadership, volunteering and community", "href": null, "landShare": 9, "lat": 36, "lon": 58 },
+  { "id": "contact", "mapIndex": 7, "name": "Contact", "summary": "Email, phone and message form", "href": "/#contact", "landShare": 7, "lat": -38, "lon": -124 }
+]

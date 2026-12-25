@@ -1,0 +1,145 @@
+/* Homepage introduction. The planet is positioned here only: the 3D camera follows .planet-slot. */
+.universe-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #03060d;
+  color: #d3deea;
+}
+
+.universe-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100vh, 44rem);
+  min-height: max(100svh, 44rem);
+  padding-top: 7rem;
+  padding-bottom: 2rem;
+}
+
+.universe-intro {
+  max-width: 34rem;
+}
+
+/* Phone and tablet: introduction, then the whole planet, then the sections. */
+.planet-slot {
+  --planet: min(78vw, 25rem);
+  position: absolute;
+  width: var(--planet);
+  height: var(--planet);
+  left: calc(50% - var(--planet) / 2);
+  bottom: 25.5rem;
+}
+
+.universe-intro {
+  margin-bottom: calc(min(78vw, 25rem) + 5rem);
+}
+
+/* The poster includes the glow around the planet: the planet fills 1 / 1.3 of its width. */
+.planet-poster {
+  position: absolute;
+  width: 130%;
+  height: 130%;
+  max-width: none;
+  left: -15%;
+  top: -15%;
+}
+
+.universe-modules {
+  margin-top: auto;
+}
+
+.universe-modules ul {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.universe-modules a {
+  display: block;
+  min-height: 3.5rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid rgb(169 188 207 / 0.24);
+  transition: border-color 160ms;
+}
+
+.universe-modules a:hover {
+  border-color: #e9c88f;
+}
+
+.universe-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: #e9c88f;
+  color: #14100a;
+  font-weight: 600;
+  transition: background-color 160ms;
+}
+
+.universe-button:hover {
+  background: #f5dcae;
+}
+
+.universe-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-decoration-color: rgb(233 200 143 / 0.55);
+  text-underline-offset: 0.35em;
+}
+
+.universe-link:hover {
+  text-decoration-color: #e9c88f;
+}
+
+.universe-hero a:focus-visible,
+.site-nav a:focus-visible,
+.site-nav button:focus-visible {
+  outline: 2px solid #e9c88f;
+  outline-offset: 4px;
+}
+
+@media (min-width: 640px) {
+  .universe-modules ul {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 1.5rem;
+  }
+  .planet-slot {
+    bottom: 14rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .universe-content {
+    min-height: max(100vh, 42rem);
+    min-height: max(100svh, 42rem);
+  }
+  .universe-intro {
+    max-width: min(34rem, 40vw);
+    margin: auto 0;
+    padding-bottom: 2rem;
+  }
+  .universe-modules {
+    margin-top: 0;
+  }
+  .universe-modules ul {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .planet-slot {
+    --planet: min(68vh, 46vw);
+    left: auto;
+    right: max(4vw, calc(50vw - 42rem));
+    top: calc(50% - var(--planet) / 2 - 2rem);
+    bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .universe-hero * {
+    transition: none !important;
+  }
+}

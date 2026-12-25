@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import "@/styles/Banner.css";
 import MobileNavbar from "./MobileNavbar";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
@@ -46,26 +45,12 @@ const Navbar = () => {
 
   return (
     <>
-      {pathname === "/" && (
-        <div className="area">
-          <ul className="circles">
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-          </ul>
-        </div>
-      )}
       <nav
-        className={`mx-auto py-4 transition-all duration-300 ${
+        className={`site-nav mx-auto py-4 transition-all duration-300 ${
           isScrolled
             ? "fixed top-0 left-0 right-0 bg-[#363636] shadow-md z-40"
+            : pathname === "/"
+            ? "absolute top-0 left-0 right-0 z-40"
             : "relative"
         }`}
       >
